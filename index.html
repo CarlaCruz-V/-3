@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Very Important Question</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe0ec 0%, #ffd6f0 50%, #fce4ec 100%);
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0.15;
+      font-size: 1.5rem;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 3rem 3.5rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(220, 90, 140, 0.2);
+    }
+
+    .emoji-big {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #c0396b;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: #7a4060;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    #yes-btn {
+      background: linear-gradient(135deg, #f06292, #ec407a);
+      color: white;
+      box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+    }
+
+    #yes-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 24px rgba(240, 98, 146, 0.55);
+    }
+
+    #no-btn {
+      background: #f8e8ee;
+      color: #c0396b;
+      position: relative;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 1.5rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .answer.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer h2 {
+      font-size: 1.6rem;
+      color: #c0396b;
+      margin-bottom: 0.5rem;
+    }
+
+    .answer p { margin-bottom: 0; }
+
+    #confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<div class="card">
+  <span class="emoji-big">💝</span>
+  <h1>Hey my sweet girl</h1>
+  <p>I've been thinking… would you like to go on a date with me? 🌹<br>I promise it'll be wonderful (or at least very fun trying).</p>
+  <p>Pookie Bae</p>
+
+  <div class="buttons" id="buttons">
+    <button id="yes-btn" onclick="sayYes()">Yes! 🥰</button>
+    <button id="no-btn" onmouseover="runAway()" onclick="runAway()">No 😢</button>
+  </div>
+
+  <div class="answer" id="answer"></div>
+</div>
+
+<div id="confetti-container"></div>
+
+<script>
+  const heartSymbols = ['💗','💖','💕','🌸','✨','🌷'];
+
+  function createHearts() {
+    const bg = document.getElementById('hearts-bg');
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.classList.add('heart-float');
+      el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (6 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+      bg.appendChild(el);
+    }
+  }
+
+  function runAway() {
+    const btn = document.getElementById('no-btn');
+    const card = document.querySelector('.card');
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const maxX = window.innerWidth - btnRect.width - 20;
+    const maxY = window.innerHeight - btnRect.height - 20;
+    const newX = Math.max(10, Math.random() * maxX);
+    const newY = Math.max(10, Math.random() * maxY);
+    btn.style.position = 'fixed';
+    btn.style.left = newX + 'px';
+    btn.style.top  = newY + 'px';
+    btn.style.zIndex = 500;
+  }
+
+  function launchConfetti() {
+    const container = document.getElementById('confetti-container');
+    const colors = ['#f06292','#ec407a','#f48fb1','#fff176','#80deea','#a5d6a7'];
+    for (let i = 0; i < 120; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+      piece.style.animationDelay = (Math.random() * 1.5) + 's';
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      container.appendChild(piece);
+    }
+    setTimeout(() => container.innerHTML = '', 5000);
+  }
+
+  function sayYes() {
+    document.getElementById('buttons').style.display = 'none';
+    const noBtn = document.getElementById('no-btn');
+    if (noBtn.style.position === 'fixed') noBtn.style.display = 'none';
+    const answer = document.getElementById('answer');
+    answer.innerHTML = `<h2>Yay!! 🎉💖</h2><p>I can't wait! This is going to be the best date ever. 🌹✨</p>`;
+    answer.classList.add('show');
+    launchConfetti();
+  }
+
+  createHearts();
+</script>
+</body>
+</html>
