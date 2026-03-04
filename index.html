@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Very Important Question 💌</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -29,7 +30,6 @@
       position: absolute;
       animation: floatUp linear infinite;
       opacity: 0.15;
-      font-size: 1.5rem;
     }
 
     @keyframes floatUp {
@@ -40,59 +40,65 @@
     .card {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
       border-radius: 2rem;
-      padding: 3rem 3.5rem;
-      max-width: 480px;
+      padding: 2.5rem 3rem;
+      max-width: 460px;
       width: 90%;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(220, 90, 140, 0.2);
+      box-shadow: 0 20px 60px rgba(220, 90, 140, 0.25);
     }
 
-    .emoji-big {
-      font-size: 4rem;
-      display: block;
-      margin-bottom: 1rem;
-      animation: pulse 1.8s ease-in-out infinite;
+    #gif-container {
+      width: 200px;
+      height: 160px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.15); }
+    #gif-container img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 1rem;
+      transition: opacity 0.3s ease;
     }
 
     h1 {
       font-size: 1.8rem;
       color: #c0396b;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
-    p {
+    #subtitle {
       color: #7a4060;
       font-size: 1.05rem;
       line-height: 1.7;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
+      transition: color 0.3s;
     }
 
     .buttons {
       display: flex;
       gap: 1rem;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
     }
 
     button {
-      padding: 0.75rem 2rem;
       border: none;
       border-radius: 2rem;
-      font-size: 1rem;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, font-size 0.3s;
+      transition: transform 0.15s, box-shadow 0.15s, font-size 0.35s, padding 0.35s;
     }
 
     #yes-btn {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
       background: linear-gradient(135deg, #f06292, #ec407a);
       color: white;
       box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
@@ -104,14 +110,16 @@
     }
 
     #no-btn {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
       background: #f8e8ee;
       color: #c0396b;
-      position: relative;
+      transition: font-size 0.35s, padding 0.35s, opacity 0.35s, transform 0.15s;
     }
 
     .answer {
       display: none;
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       animation: fadeIn 0.5s ease;
     }
 
@@ -123,31 +131,15 @@
     }
 
     .answer h2 {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       color: #c0396b;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .answer p { margin-bottom: 0; }
-
-    #confetti-container {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      width: 10px; height: 10px;
-      border-radius: 2px;
-      animation: confettiFall linear forwards;
-    }
-
-    @keyframes confettiFall {
-      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    .answer p {
+      color: #7a4060;
+      font-size: 1rem;
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -156,9 +148,12 @@
 <div class="hearts-bg" id="hearts-bg"></div>
 
 <div class="card">
-  <span class="emoji-big">💝</span>
-  <h1>Hey Princess</h1>
-  <p>Would you like to go to Disney Springs with me??<br>I promise it will be a wonderful time!</p>
+  <div id="gif-container">
+    <img id="bear-gif" src="https://media.tenor.com/47C636uTBtkAAAAM/sending-love-sending-you-love.gif" alt="cute bear" />
+  </div>
+
+  <h1>Hey Princess 👑</h1>
+  <p id="subtitle">Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!</p>
 
   <div class="buttons" id="buttons">
     <button id="yes-btn" onclick="sayYes()">Yes! 🥰</button>
@@ -168,11 +163,37 @@
   <div class="answer" id="answer"></div>
 </div>
 
-<div id="confetti-container"></div>
-
 <script>
-  const heartSymbols = ['💗','💖','💕','🌸','✨','🌷'];
+  const heartSymbols = ['💗','💖','💕','🌸','✨','🌷','🩷'];
   let noCount = 0;
+  let lastRun = 0;
+
+  const gifs = {
+    ask:     'https://media.tenor.com/47C636uTBtkAAAAM/sending-love-sending-you-love.gif',
+    sad:     'https://media.tenor.com/K-sYsPA33McAAAAM/milkandmocha-upset.gif',
+    desperate: 'https://media.tenor.com/Q4DtovSIMCQAAAAM/i-need-you-in-my-life.gif',
+    yes:     'https://media.tenor.com/86RT3WNncSsAAAAM/milk-and-mocha-hug.gif',
+  };
+
+  const noLabels = [
+    'No 😢',
+    'Are you sure? 🥺',
+    'Please? 🙏',
+    'Pretty please? 😭',
+    'I\'ll cry... 😢',
+    'Noooo 😩',
+    'Come on! 🥹',
+  ];
+
+  const subtitles = [
+    'Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!',
+    'Are you really sure? We\'d have so much fun 🎡',
+    'I\'ve been looking forward to this so much... 🥺',
+    'I promise it\'ll be the best day ever 🌟',
+    'Please? I really really want to go with you 💝',
+    'I can\'t stop thinking about it 🐻',
+    'I need you to say yes... 😭',
+  ];
 
   function createHearts() {
     const bg = document.getElementById('hearts-bg');
@@ -183,9 +204,18 @@
       el.style.left = Math.random() * 100 + 'vw';
       el.style.animationDuration = (6 + Math.random() * 8) + 's';
       el.style.animationDelay = (Math.random() * 8) + 's';
-      el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+      el.style.fontSize = (1 + Math.random() * 1.8) + 'rem';
       bg.appendChild(el);
     }
+  }
+
+  function setGif(key) {
+    const img = document.getElementById('bear-gif');
+    img.style.opacity = '0';
+    setTimeout(() => {
+      img.src = gifs[key];
+      img.style.opacity = '1';
+    }, 300);
   }
 
   function runAway() {
@@ -197,43 +227,52 @@
 
     const btnW = btn.offsetWidth || 100;
     const btnH = btn.offsetHeight || 44;
-    const padding = 16;
+    const pad = 16;
 
-    const maxX = window.innerWidth  - btnW - padding;
-    const maxY = window.innerHeight - btnH - padding;
+    const maxX = window.innerWidth  - btnW - pad;
+    const maxY = window.innerHeight - btnH - pad;
+    btn.style.left = (pad + Math.random() * Math.max(0, maxX - pad)) + 'px';
+    btn.style.top  = (pad + Math.random() * Math.max(0, maxY - pad)) + 'px';
 
-    const newX = padding + Math.random() * Math.max(0, maxX - padding);
-    const newY = padding + Math.random() * Math.max(0, maxY - padding);
+    const idx = Math.min(noCount, noLabels.length - 1);
+    btn.textContent = noLabels[idx];
 
-    btn.style.left = newX + 'px';
-    btn.style.top  = newY + 'px';
+    document.getElementById('subtitle').innerHTML = subtitles[Math.min(noCount, subtitles.length - 1)];
 
     const yesBtn = document.getElementById('yes-btn');
-    const newSize = Math.min(1 + noCount * 0.15, 2.5);
+    const newSize = Math.min(1 + noCount * 0.18, 2.6);
     yesBtn.style.fontSize = newSize + 'rem';
+    yesBtn.style.padding = `${0.75 + noCount * 0.05}rem ${2 + noCount * 0.15}rem`;
+
+    const noSize = Math.max(0.65 - noCount * 0.04, 0.4);
+    btn.style.fontSize = noSize + 'rem';
+    btn.style.padding = `0.4rem 1rem`;
+
+    if (noCount >= 2) setGif(noCount >= 4 ? 'desperate' : 'sad');
+  }
+
+  function safeRunAway(e) {
+    if (e) e.preventDefault();
+    const now = Date.now();
+    if (now - lastRun < 350) return;
+    lastRun = now;
+    runAway();
   }
 
   function launchConfetti() {
-    const container = document.getElementById('confetti-container');
-    const colors = ['#f06292','#ec407a','#f48fb1','#fff176','#80deea','#a5d6a7'];
-    for (let i = 0; i < 120; i++) {
-      const piece = document.createElement('div');
-      piece.classList.add('confetti-piece');
-      piece.style.left = Math.random() * 100 + 'vw';
-      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-      piece.style.animationDuration = (2 + Math.random() * 2) + 's';
-      piece.style.animationDelay = (Math.random() * 1.5) + 's';
-      piece.style.width = (6 + Math.random() * 8) + 'px';
-      piece.style.height = (6 + Math.random() * 8) + 'px';
-      container.appendChild(piece);
-    }
-    setTimeout(() => container.innerHTML = '', 5000);
+    const end = Date.now() + 3000;
+    const colors = ['#f06292','#ec407a','#f48fb1','#fff176','#80deea'];
+    (function frame() {
+      confetti({ particleCount: 6, angle: 60,  spread: 55, origin: { x: 0 }, colors });
+      confetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 }, colors });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
   }
 
   function sayYes() {
     document.getElementById('buttons').style.display = 'none';
-    const noBtn = document.getElementById('no-btn');
-    noBtn.style.display = 'none';
+    document.getElementById('no-btn').style.display = 'none';
+    setGif('yes');
     const answer = document.getElementById('answer');
     answer.innerHTML = `<h2>Yay!! 🎉💖</h2><p>I can't wait! This is going to be the best date ever. 🌹✨</p>`;
     answer.classList.add('show');
@@ -241,12 +280,10 @@
   }
 
   const noBtnEl = document.getElementById('no-btn');
-  noBtnEl.addEventListener('touchstart', function(e) {
-    e.preventDefault();
-    runAway();
-  }, { passive: false });
-  noBtnEl.addEventListener('mouseover', runAway);
-  noBtnEl.addEventListener('click', runAway);
+  noBtnEl.addEventListener('touchstart', safeRunAway, { passive: false });
+  noBtnEl.addEventListener('mouseover', safeRunAway);
+  noBtnEl.addEventListener('click', safeRunAway);
+
   createHearts();
 </script>
 </body>
