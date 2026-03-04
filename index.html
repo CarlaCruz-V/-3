@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Very Important Question 💌</title>
+  <title>A Very Important Question</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,25 +29,25 @@
     .heart-float {
       position: absolute;
       animation: floatUp linear infinite;
-      opacity: 0.15;
+      opacity: 0.12;
     }
 
     @keyframes floatUp {
-      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0.15; }
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0.12; }
       100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
     }
 
     .card {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
       border-radius: 2rem;
-      padding: 2.5rem 3rem;
-      max-width: 460px;
+      padding: 2.5rem 3rem 3rem;
+      max-width: 440px;
       width: 90%;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(220, 90, 140, 0.25);
+      box-shadow: 0 24px 64px rgba(200, 60, 120, 0.18);
       transition: transform 0.2s ease;
     }
 
@@ -56,9 +56,9 @@
     }
 
     #gif-container {
-      width: 200px;
-      height: 160px;
-      margin: 0 auto 1.6rem;
+      width: 190px;
+      height: 155px;
+      margin: 0 auto 1.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -68,28 +68,29 @@
       max-width: 100%;
       max-height: 100%;
       border-radius: 1rem;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.35s ease;
     }
 
     h1 {
-      font-size: 2.2rem;
-      color: #c0396b;
-      margin-bottom: 0.6rem;
+      font-size: 2rem;
+      color: #b83060;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
     }
 
     #subtitle {
       color: #7a4060;
-      opacity: 0.85;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 1.75rem;
-      transition: color 0.3s;
-      min-height: 3.5rem;
+      opacity: 0.82;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      min-height: 3.6rem;
+      transition: opacity 0.3s;
     }
 
     .buttons {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
@@ -100,59 +101,59 @@
       border-radius: 2rem;
       font-family: inherit;
       cursor: pointer;
+      font-size: 1rem;
     }
 
     #yes-btn {
-      padding: 0.75rem 2rem;
-      font-size: 1rem;
-      background: linear-gradient(135deg, #f06292, #ec407a);
+      padding: 0.7rem 2rem;
+      background: linear-gradient(135deg, #e8547a, #c73060);
       color: white;
-      box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 22px rgba(200, 50, 100, 0.35);
       transform-origin: center;
-      transition: transform 0.35s ease, box-shadow 0.15s;
+      transition: transform 0.35s ease, box-shadow 0.2s;
     }
 
     #yes-btn:hover {
-      box-shadow: 0 8px 24px rgba(240, 98, 146, 0.55);
+      box-shadow: 0 8px 28px rgba(200, 50, 100, 0.5);
     }
 
     #no-btn {
-      padding: 0.75rem 2rem;
-      font-size: 1rem;
-      background: #f8e8ee;
-      color: #c0396b;
+      padding: 0.7rem 2rem;
+      background: #f5e6ec;
+      color: #a0405a;
+      border: 1px solid #e8c8d4;
       transition:
         left 0.25s ease,
         top 0.25s ease,
-        font-size 0.35s,
-        padding 0.35s,
         opacity 0.35s,
         transform 0.15s;
     }
 
     .answer {
       display: none;
-      margin-top: 1.25rem;
-      animation: fadeIn 0.5s ease;
+      margin-top: 1.5rem;
+      animation: fadeIn 0.6s ease;
     }
 
     .answer.show { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     .answer h2 {
       font-size: 1.5rem;
-      color: #c0396b;
-      margin-bottom: 0.4rem;
+      color: #b83060;
+      margin-bottom: 0.5rem;
     }
 
     .answer p {
       color: #7a4060;
-      font-size: 1rem;
-      line-height: 1.6;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      opacity: 0.85;
     }
   </style>
 </head>
@@ -167,21 +168,21 @@
          alt="Snoopy hugging a big red heart" />
   </div>
 
-  <h1>Hey Princess 👑</h1>
+  <h1>Hey, Princess</h1>
   <p id="subtitle" aria-live="polite">
-    Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!
+    Would you like to go to Disney Springs with me?<br>I promise it'll be a wonderful time.
   </p>
 
   <div class="buttons" id="buttons">
-    <button id="yes-btn" onclick="sayYes()">Yes! 🥰</button>
-    <button id="no-btn">No 😢</button>
+    <button id="yes-btn" onclick="sayYes()">I'd love that 🥰</button>
+    <button id="no-btn">Maybe not 😢</button>
   </div>
 
   <div class="answer" id="answer"></div>
 </div>
 
 <script>
-  const heartSymbols = ['💗','💖','💕','🌸','✨','🌷','🩷'];
+  const heartSymbols = ['♡','♥','❤','✦','✿'];
   let noCount = 0;
   let lastRun = 0;
 
@@ -195,21 +196,21 @@
   const noLabels = [
     'No 😢',
     'Are you sure? 🥺',
-    'Please? 🙏',
+    'Please reconsider... 🙏',
     'Pretty please? 😭',
-    'I\'ll cry... 😢',
-    'Noooo 😩',
-    'Come on! 🥹',
+    'I\'ll be devastated 😩',
+    'Just say yes... 🥹',
+    'One more chance? 💔',
   ];
 
   const subtitles = [
-    'Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!',
-    'Are you really sure? We\'d have so much fun 🎡',
-    'I\'ve been looking forward to this so much... 🥺',
-    'I promise it\'ll be the best day ever 🌟',
-    'Please? I really really want to go with you 💝',
-    'I can\'t stop thinking about it 🐾',
-    'I need you to say yes... 😭',
+    'Would you like to go to Disney Springs with me?<br>I promise it\'ll be a wonderful time.',
+    'Are you really sure? I think we\'d have so much fun together.',
+    'I\'ve been looking forward to this more than you know.',
+    'It would genuinely mean the world to me.',
+    'Please? I really, really want to share that day with you.',
+    'I keep picturing how great it would be.',
+    'I just need you to say yes.',
   ];
 
   function preloadGifs() {
@@ -221,15 +222,16 @@
 
   function createHearts() {
     const bg = document.getElementById('hearts-bg');
-    const count = window.innerWidth < 500 ? 10 : 18;
+    const count = window.innerWidth < 500 ? 10 : 16;
     for (let i = 0; i < count; i++) {
       const el = document.createElement('span');
       el.classList.add('heart-float');
       el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
       el.style.left = Math.random() * 100 + 'vw';
-      el.style.animationDuration = (6 + Math.random() * 8) + 's';
-      el.style.animationDelay = (Math.random() * 8) + 's';
-      el.style.fontSize = (1 + Math.random() * 1.8) + 'rem';
+      el.style.animationDuration = (7 + Math.random() * 9) + 's';
+      el.style.animationDelay = (Math.random() * 9) + 's';
+      el.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+      el.style.color = ['#e8547a','#c73060','#f48fb1','#f8a0c0'][Math.floor(Math.random()*4)];
       bg.appendChild(el);
     }
   }
@@ -240,7 +242,7 @@
     setTimeout(() => {
       img.src = gifs[key];
       img.style.opacity = '1';
-    }, 300);
+    }, 350);
   }
 
   function runAway() {
@@ -250,9 +252,9 @@
     btn.style.position = 'fixed';
     btn.style.zIndex = 500;
 
-    const btnW = btn.offsetWidth || 100;
+    const btnW = btn.offsetWidth || 120;
     const btnH = btn.offsetHeight || 44;
-    const pad = 16;
+    const pad = 20;
 
     const areaW = Math.min(window.innerWidth,  600);
     const areaH = Math.min(window.innerHeight, 500);
@@ -267,15 +269,13 @@
     btn.textContent = noLabels[noCount % noLabels.length];
     document.getElementById('subtitle').innerHTML = subtitles[noCount % subtitles.length];
 
-    const yesBtn = document.getElementById('yes-btn');
     const scale = Math.min(1 + noCount * 0.15, 1.8);
-    yesBtn.style.transform = `scale(${scale})`;
+    document.getElementById('yes-btn').style.transform = `scale(${scale})`;
 
-
-
-    if (noCount % subtitles.length === 2) setGif('sad');
-    if (noCount % subtitles.length === 4) setGif('desperate');
-    if (noCount % subtitles.length === 0) setGif('ask');
+    const cycle = noCount % subtitles.length;
+    if (cycle === 2) setGif('sad');
+    else if (cycle === 4) setGif('desperate');
+    else if (cycle === 0) setGif('ask');
   }
 
   function safeRunAway(e) {
@@ -287,41 +287,17 @@
   }
 
   function launchFireworks() {
-    const duration = 4000;
-    const end = Date.now() + duration;
-    const disneyColors = ['#f06292','#ec407a','#fff176','#4fc3f7','#ce93d8','#a5d6a7','#ffb74d'];
+    const end = Date.now() + 4000;
+    const colors = ['#e8547a','#c73060','#fff176','#4fc3f7','#ce93d8','#a5d6a7','#ffb74d'];
 
     (function frame() {
-      confetti({
-        particleCount: 5,
-        angle: 60,
-        spread: 70,
-        origin: { x: 0, y: 0.7 },
-        colors: disneyColors,
-        shapes: ['star', 'circle'],
-        scalar: 1.2,
-      });
-      confetti({
-        particleCount: 5,
-        angle: 120,
-        spread: 70,
-        origin: { x: 1, y: 0.7 },
-        colors: disneyColors,
-        shapes: ['star', 'circle'],
-        scalar: 1.2,
-      });
+      confetti({ particleCount: 5, angle: 60,  spread: 70, origin: { x: 0, y: 0.7 }, colors, shapes: ['star','circle'], scalar: 1.2 });
+      confetti({ particleCount: 5, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors, shapes: ['star','circle'], scalar: 1.2 });
       if (Date.now() < end) requestAnimationFrame(frame);
     })();
 
     setTimeout(() => {
-      confetti({
-        particleCount: 120,
-        spread: 100,
-        origin: { x: 0.5, y: 0.4 },
-        colors: disneyColors,
-        shapes: ['star'],
-        scalar: 1.5,
-      });
+      confetti({ particleCount: 120, spread: 100, origin: { x: 0.5, y: 0.4 }, colors, shapes: ['star'], scalar: 1.5 });
     }, 500);
   }
 
@@ -330,7 +306,7 @@
     document.getElementById('no-btn').style.display = 'none';
     setGif('yes');
     const answer = document.getElementById('answer');
-    answer.innerHTML = `<h2>Yay!! 🎉💖</h2><p>I can't wait! This is going to be the best date ever. 🌹✨</p>`;
+    answer.innerHTML = `<h2>She said yes! 🎉</h2><p>I cannot wait. This is going to be the most wonderful day.</p>`;
     answer.classList.add('show');
     launchFireworks();
   }
