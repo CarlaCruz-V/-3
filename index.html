@@ -48,18 +48,23 @@
       width: 90%;
       text-align: center;
       box-shadow: 0 20px 60px rgba(220, 90, 140, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
     }
 
     #gif-container {
       width: 200px;
       height: 160px;
-      margin: 0 auto 1.25rem;
+      margin: 0 auto 1.6rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    #gif-container img {
+    #bear-gif {
       max-width: 100%;
       max-height: 100%;
       border-radius: 1rem;
@@ -67,17 +72,19 @@
     }
 
     h1 {
-      font-size: 1.8rem;
+      font-size: 2.2rem;
       color: #c0396b;
       margin-bottom: 0.6rem;
     }
 
     #subtitle {
       color: #7a4060;
+      opacity: 0.85;
       font-size: 1.05rem;
       line-height: 1.7;
       margin-bottom: 1.75rem;
       transition: color 0.3s;
+      min-height: 3.5rem;
     }
 
     .buttons {
@@ -93,7 +100,6 @@
       border-radius: 2rem;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, font-size 0.35s, padding 0.35s;
     }
 
     #yes-btn {
@@ -102,10 +108,11 @@
       background: linear-gradient(135deg, #f06292, #ec407a);
       color: white;
       box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+      transform-origin: center;
+      transition: transform 0.35s ease, box-shadow 0.15s;
     }
 
     #yes-btn:hover {
-      transform: scale(1.08);
       box-shadow: 0 8px 24px rgba(240, 98, 146, 0.55);
     }
 
@@ -114,7 +121,13 @@
       font-size: 1rem;
       background: #f8e8ee;
       color: #c0396b;
-      transition: font-size 0.35s, padding 0.35s, opacity 0.35s, transform 0.15s;
+      transition:
+        left 0.25s ease,
+        top 0.25s ease,
+        font-size 0.35s,
+        padding 0.35s,
+        opacity 0.35s,
+        transform 0.15s;
     }
 
     .answer {
@@ -149,11 +162,15 @@
 
 <div class="card">
   <div id="gif-container">
-    <img id="bear-gif" src="https://media.tenor.com/47C636uTBtkAAAAM/sending-love-sending-you-love.gif" alt="cute bear" />
+    <img id="bear-gif"
+         src="https://media.tenor.com/amZ5wxLGUEoAAAAm/hugging-heart-snoopy.webp"
+         alt="Snoopy hugging a big red heart" />
   </div>
 
   <h1>Hey Princess 👑</h1>
-  <p id="subtitle">Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!</p>
+  <p id="subtitle" aria-live="polite">
+    Would you like to go to Disney Springs with me?? 🏰<br>I promise it will be a wonderful time!
+  </p>
 
   <div class="buttons" id="buttons">
     <button id="yes-btn" onclick="sayYes()">Yes! 🥰</button>
@@ -169,10 +186,10 @@
   let lastRun = 0;
 
   const gifs = {
-    ask:     'https://media.tenor.com/47C636uTBtkAAAAM/sending-love-sending-you-love.gif',
-    sad:     'https://media.tenor.com/K-sYsPA33McAAAAM/milkandmocha-upset.gif',
-    desperate: 'https://media.tenor.com/Q4DtovSIMCQAAAAM/i-need-you-in-my-life.gif',
-    yes:     'https://media.tenor.com/86RT3WNncSsAAAAM/milk-and-mocha-hug.gif',
+    ask:       'https://media.tenor.com/amZ5wxLGUEoAAAAm/hugging-heart-snoopy.webp',
+    sad:       'https://media.tenor.com/504foNZFxmUAAAAM/snoopy-crying.gif',
+    desperate: 'https://media.tenor.com/gsZJmd2UBmgAAAAM/sad-sad-face.gif',
+    yes:       'https://media.tenor.com/SGoAxtFEj8AAAAAm/dancing-snoopy.webp',
   };
 
   const noLabels = [
@@ -191,13 +208,21 @@
     'I\'ve been looking forward to this so much... 🥺',
     'I promise it\'ll be the best day ever 🌟',
     'Please? I really really want to go with you 💝',
-    'I can\'t stop thinking about it 🐻',
+    'I can\'t stop thinking about it 🐾',
     'I need you to say yes... 😭',
   ];
 
+  function preloadGifs() {
+    Object.values(gifs).forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+  }
+
   function createHearts() {
     const bg = document.getElementById('hearts-bg');
-    for (let i = 0; i < 18; i++) {
+    const count = window.innerWidth < 500 ? 10 : 18;
+    for (let i = 0; i < count; i++) {
       const el = document.createElement('span');
       el.classList.add('heart-float');
       el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
@@ -234,21 +259,18 @@
     btn.style.left = (pad + Math.random() * Math.max(0, maxX - pad)) + 'px';
     btn.style.top  = (pad + Math.random() * Math.max(0, maxY - pad)) + 'px';
 
-    const idx = Math.min(noCount, noLabels.length - 1);
-    btn.textContent = noLabels[idx];
-
+    btn.textContent = noLabels[Math.min(noCount, noLabels.length - 1)];
     document.getElementById('subtitle').innerHTML = subtitles[Math.min(noCount, subtitles.length - 1)];
 
     const yesBtn = document.getElementById('yes-btn');
-    const newSize = Math.min(1 + noCount * 0.18, 2.6);
-    yesBtn.style.fontSize = newSize + 'rem';
-    yesBtn.style.padding = `${0.75 + noCount * 0.05}rem ${2 + noCount * 0.15}rem`;
+    const scale = Math.min(1 + noCount * 0.15, 1.8);
+    yesBtn.style.transform = `scale(${scale})`;
 
     const noSize = Math.max(0.65 - noCount * 0.04, 0.4);
     btn.style.fontSize = noSize + 'rem';
-    btn.style.padding = `0.4rem 1rem`;
 
-    if (noCount >= 2) setGif(noCount >= 4 ? 'desperate' : 'sad');
+    if (noCount === 2) setGif('sad');
+    if (noCount === 4) setGif('desperate');
   }
 
   function safeRunAway(e) {
@@ -259,14 +281,43 @@
     runAway();
   }
 
-  function launchConfetti() {
-    const end = Date.now() + 3000;
-    const colors = ['#f06292','#ec407a','#f48fb1','#fff176','#80deea'];
+  function launchFireworks() {
+    const duration = 4000;
+    const end = Date.now() + duration;
+    const disneyColors = ['#f06292','#ec407a','#fff176','#4fc3f7','#ce93d8','#a5d6a7','#ffb74d'];
+
     (function frame() {
-      confetti({ particleCount: 6, angle: 60,  spread: 55, origin: { x: 0 }, colors });
-      confetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 }, colors });
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 70,
+        origin: { x: 0, y: 0.7 },
+        colors: disneyColors,
+        shapes: ['star', 'circle'],
+        scalar: 1.2,
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 70,
+        origin: { x: 1, y: 0.7 },
+        colors: disneyColors,
+        shapes: ['star', 'circle'],
+        scalar: 1.2,
+      });
       if (Date.now() < end) requestAnimationFrame(frame);
     })();
+
+    setTimeout(() => {
+      confetti({
+        particleCount: 120,
+        spread: 100,
+        origin: { x: 0.5, y: 0.4 },
+        colors: disneyColors,
+        shapes: ['star'],
+        scalar: 1.5,
+      });
+    }, 500);
   }
 
   function sayYes() {
@@ -276,7 +327,7 @@
     const answer = document.getElementById('answer');
     answer.innerHTML = `<h2>Yay!! 🎉💖</h2><p>I can't wait! This is going to be the best date ever. 🌹✨</p>`;
     answer.classList.add('show');
-    launchConfetti();
+    launchFireworks();
   }
 
   const noBtnEl = document.getElementById('no-btn');
@@ -284,6 +335,7 @@
   noBtnEl.addEventListener('mouseover', safeRunAway);
   noBtnEl.addEventListener('click', safeRunAway);
 
+  preloadGifs();
   createHearts();
 </script>
 </body>
