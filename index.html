@@ -266,8 +266,7 @@
     const scale = Math.min(1 + noCount * 0.15, 1.8);
     yesBtn.style.transform = `scale(${scale})`;
 
-    const noSize = Math.max(0.65 - noCount * 0.04, 0.4);
-    btn.style.fontSize = noSize + 'rem';
+
 
     if (noCount === 2) setGif('sad');
     if (noCount === 4) setGif('desperate');
