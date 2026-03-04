@@ -254,13 +254,18 @@
     const btnH = btn.offsetHeight || 44;
     const pad = 16;
 
-    const maxX = window.innerWidth  - btnW - pad;
-    const maxY = window.innerHeight - btnH - pad;
-    btn.style.left = (pad + Math.random() * Math.max(0, maxX - pad)) + 'px';
-    btn.style.top  = (pad + Math.random() * Math.max(0, maxY - pad)) + 'px';
+    const areaW = Math.min(window.innerWidth,  600);
+    const areaH = Math.min(window.innerHeight, 500);
+    const offsetX = (window.innerWidth  - areaW) / 2;
+    const offsetY = (window.innerHeight - areaH) / 2;
 
-    btn.textContent = noLabels[Math.min(noCount, noLabels.length - 1)];
-    document.getElementById('subtitle').innerHTML = subtitles[Math.min(noCount, subtitles.length - 1)];
+    const maxX = offsetX + areaW - btnW - pad;
+    const maxY = offsetY + areaH - btnH - pad;
+    btn.style.left = (offsetX + pad + Math.random() * Math.max(0, maxX - offsetX - pad)) + 'px';
+    btn.style.top  = (offsetY + pad + Math.random() * Math.max(0, maxY - offsetY - pad)) + 'px';
+
+    btn.textContent = noLabels[noCount % noLabels.length];
+    document.getElementById('subtitle').innerHTML = subtitles[noCount % subtitles.length];
 
     const yesBtn = document.getElementById('yes-btn');
     const scale = Math.min(1 + noCount * 0.15, 1.8);
@@ -268,8 +273,9 @@
 
 
 
-    if (noCount === 2) setGif('sad');
-    if (noCount === 4) setGif('desperate');
+    if (noCount % subtitles.length === 2) setGif('sad');
+    if (noCount % subtitles.length === 4) setGif('desperate');
+    if (noCount % subtitles.length === 0) setGif('ask');
   }
 
   function safeRunAway(e) {
